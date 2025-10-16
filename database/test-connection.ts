@@ -1,0 +1,12 @@
+import { connectToDatabase } from './mongoose';
+
+(async () => {
+  try {
+    await connectToDatabase();
+    console.log('Database connection successful!');
+    process.exit(0);
+  } catch (err) {
+    console.error('Database connection failed:', err);
+    process.exit(1);
+  }
+})();
