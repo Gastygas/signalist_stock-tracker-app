@@ -14,6 +14,16 @@ declare global {
         preferredIndustry: string;
     };
 
+    type UserForNewsEmail = {
+        id: string;
+        email: string;
+        name: string;
+        country: string;
+        investmentGoals?: string;
+        riskTolerance?: string;
+        preferredIndustry?: string;
+    };
+
     type CountrySelectProps = {
         name: string;
         label: string;
@@ -217,4 +227,4 @@ declare global {
     };
 }
 
-export {};
+export { };
