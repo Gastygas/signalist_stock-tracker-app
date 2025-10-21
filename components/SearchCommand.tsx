@@ -62,17 +62,12 @@ export default function SearchCommand({ renderAs = "button", label = "Add stock"
     }
 
 
-
-    const items = ["AAPL", "MSFT", "GOOG", "TSLA", "AMZN", "NVDA"].filter((s) =>
-        s.includes(searchTerm.toUpperCase())
-    )
-
     return (
         <>
             {renderAs === "text" ? (
-                <span onClick={() => setOpen(true)} className="search-text">
+                <button type="button" onClick={() => setOpen(true)} className="search-text" aria-label={label}>
                     {label}
-                </span>
+                </button>
             ) : (
                 <Button onClick={() => setOpen(true)} className="search-btn">
                     {label}
@@ -86,7 +81,7 @@ export default function SearchCommand({ renderAs = "button", label = "Add stock"
                 <CommandList className="search-list">
                     {loading ? (
                         <CommandEmpty className="search-list-empty">Loading stocks…</CommandEmpty>
-                    ) : items?.length === 0 ? (
+                    ) : displayStocks?.length === 0 ? (
                         <div className="search-list-indicator">
                             {isSearchMode ? 'No result found' : 'No stocks available'}
                         </div>
